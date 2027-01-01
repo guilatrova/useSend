@@ -590,7 +590,24 @@ export interface paths {
                         };
                         attachments?: {
                             filename: string;
+                            /** @description Base64-encoded attachment content */
                             content: string;
+                            /**
+                             * @description Bare ID for an inline image. Use the same ID in the HTML, for example <img src="cid:banner">. IDs must be unique within an email.
+                             * @example banner
+                             */
+                            contentId?: string;
+                            /**
+                             * @description Inline image media type. Supports PNG, JPEG, GIF and WebP. If omitted, the filename extension must identify the type. Regular attachments use their filename for type inference.
+                             * @example image/png
+                             */
+                            contentType?: string;
+                            /**
+                             * @description Inline images require a content ID. The disposition defaults to inline when a content ID is supplied.
+                             * @example inline
+                             * @enum {string}
+                             */
+                            contentDisposition?: "inline" | "attachment";
                         }[];
                         /** Format: date-time */
                         scheduledAt?: string;
@@ -659,7 +676,24 @@ export interface paths {
                         };
                         attachments?: {
                             filename: string;
+                            /** @description Base64-encoded attachment content */
                             content: string;
+                            /**
+                             * @description Bare ID for an inline image. Use the same ID in the HTML, for example <img src="cid:banner">. IDs must be unique within an email.
+                             * @example banner
+                             */
+                            contentId?: string;
+                            /**
+                             * @description Inline image media type. Supports PNG, JPEG, GIF and WebP. If omitted, the filename extension must identify the type. Regular attachments use their filename for type inference.
+                             * @example image/png
+                             */
+                            contentType?: string;
+                            /**
+                             * @description Inline images require a content ID. The disposition defaults to inline when a content ID is supplied.
+                             * @example inline
+                             * @enum {string}
+                             */
+                            contentDisposition?: "inline" | "attachment";
                         }[];
                         /** Format: date-time */
                         scheduledAt?: string;
